@@ -1,0 +1,881 @@
+/* Variables for color and spacing */
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #61dafb;
+  --background-color: #f5f5f5;
+  --text-color: #333;
+  --light-gray: #f5f5f5;
+  --dark-gray: #333;
+  --gap: 20px; /* Standard gap used in gallery */
+}
+
+/* Global styles */
+body {
+  margin: 0;
+  font-family: 'Apple Chancery', cursive;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+main {
+  padding: 2rem; /* Add some padding to the main content area */
+}
+
+h1 {
+  font-family: 'Apple Chancery', cursive;
+  font-size: 28px;
+  color: var(--dark-gray);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Center paragraph text */
+p {
+  text-align: center;
+}
+
+/* Centered Image */
+.centered-image {
+  display: block;
+  margin: 20px auto;
+  width: 100%; /* Full width on smaller screens */
+  max-width: 200px; /* Limit width */
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Navbar styles */
+.navbar {
+  background-color: #282c34;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+/* Burger menu styles */
+.burger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10; /* Keep burger on top */
+}
+
+.burger-menu .bar {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  margin: 4px 0;
+}
+
+/* Navigation Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links li {
+  margin: 0 1rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--secondary-color);
+}
+
+/* Auth Buttons on larger screens */
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  margin-left: auto; /* Pushes buttons to the right */
+}
+
+.auth-btn {
+  font-family: 'Apple Chancery', cursive;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-left: 1rem; /* Add space between buttons */
+}
+
+.auth-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Mobile menu adjustments */
+@media (max-width: 768px) {
+  .burger-menu {
+    display: flex;
+  }
+
+  /* Hide the nav links by default on mobile */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background-color: #282c34;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  /* Show the nav links when the menu is opened */
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li {
+    margin: 10px 0;
+  }
+
+  .auth-buttons {
+    display: none; /* Hide auth buttons on mobile */
+  }
+}
+
+/* Small screen adjustments */
+@media (max-width: 576px) {
+  .nav-links a {
+    font-size: 1rem;
+  }
+
+  .auth-btn {
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+/* Header Image */
+.header-image {
+  width: 100%; /* Full width */
+  height: auto; /* Maintain aspect ratio */
+  display: block; /* Remove bottom space */
+  margin: 0; /* Reset margin */
+  padding: 0; /* Reset padding */
+}
+
+  /* Center the gallery container */
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    margin: 20px auto;
+  }
+
+  /* Gallery grid layout */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  /* Each gallery item container */
+  .gallery-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+  }
+
+  /* Image container - maintaining consistent size without cropping */
+  .image-container {
+    width: 100%; /* Make container responsive */
+    max-width: 250px;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Keep text and image aligned */
+    overflow: hidden; /* Ensure content fits without spilling */
+  }
+
+  /* Image styling */
+  .gallery-image {
+    width: 100%;
+    height: auto; /* Maintain original height and aspect ratio */
+    object-fit: contain; /* Fit image within container without cropping */
+    border-radius: 10px;
+  }
+
+  /* Title styling inside the container */
+  .gallery-text {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-text h2 {
+    font-size: 1.2em;
+    margin: 0;
+  }
+
+  /* Error message styling */
+  .error {
+    color: red;
+    margin-bottom: 20px;
+  }
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Smaller columns on tablets */
+  }
+}
+
+@media (max-width: 576px) {
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(100%, 1fr)); /* Single column on mobile */
+  }
+}
+
+/* Card Container Styles */
+.card-container {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping of cards */
+  gap: var(--gap); /* Space between cards */
+  justify-content: center; /* Center the cards in the container */
+}
+
+/* Updated Card Styles */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 1 1 200px; /* Allow cards to grow and shrink */
+  max-width: 300px; /* Limit maximum width of each card */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  margin: 10px; /* Add margin for spacing */
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.content {
+  padding: 16px;
+}
+
+.title {
+  font-size: 1.5em;
+  margin: 0;
+}
+
+.description {
+  color: #555;
+}
+
+.price {
+  font-weight: bold;
+  color: var(--dark-gray);
+  margin-top: 8px;
+}
+
+/* Responsive Card Adjustments */
+@media (max-width: 768px) {
+  .card {
+    flex: 1 1 150px; /* Allow cards to be smaller on tablets */
+    max-width: 90%; /* Ensure cards fit on smaller screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .card {
+    flex: 1 1 100%; /* Full width on mobile */
+    max-width: 100%; /* Ensure full width */
+  }
+}
+
+/* About Me Section */
+.about-me {
+  text-align: center;
+  padding: 2rem;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap; /* Allow wrapping for smaller screens */
+}
+
+.link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  max-width: 150px; /* Limit max width of links */
+  margin: 0 auto; /* Center links if they wrap */
+}
+
+.link img {
+  width: 80px; /* Adjust image width for better fit */
+  height: 80px; /* Adjust image height for better fit */
+  margin-right: 0.5rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .link img {
+    width: 60px; /* Smaller images on tablets */
+    height: 60px; /* Smaller images on tablets */
+  }
+}
+
+@media (max-width: 576px) {
+  .link img {
+    width: 50px; /* Smaller images on mobile */
+    height: 50px; /* Smaller images on mobile */
+  }
+
+  .links {
+    flex-direction: column; /* Stack links vertically on mobile */
+    align-items: center; /* Center align links */
+  }
+}
+/* Set box-sizing globally */
+* {
+  box-sizing: border-box; /* Ensure padding and borders are included in width/height */
+}
+
+/* General Styles for Forms */
+.register-form, .login-form {
+  font-family: 'Apple Chancery', cursive; /* Custom font for the forms */
+  max-width: 400px; /* Set maximum width */
+  margin: auto; /* Center the forms */
+  padding: 1rem; /* Padding around the content */
+  background-color: #fff; /* White background for forms */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+}
+
+.form-group {
+  margin-bottom: 1rem; /* Space between form groups */
+}
+
+.form-group label {
+  display: block; /* Block display for labels */
+  margin-bottom: 0.5rem; /* Space below the label */
+}
+
+.form-group input {
+  width: 100%; /* Full width inputs */
+  padding: 0.75rem; /* Padding inside input fields */
+  font-size: 1rem; /* Font size for inputs */
+  border-radius: 4px; /* Rounded corners for inputs */
+  border: 1px solid #ccc; /* Light border */
+  transition: border-color 0.2s; /* Smooth border color change */
+}
+
+.form-group input:focus {
+  border-color: var(--primary-color); /* Change border color on focus */
+}
+
+.submit-btn {
+  width: 100%; /* Full width button */
+  padding: 0.75rem; /* Padding inside button */
+  font-size: 1rem; /* Font size for button text */
+  color: white; /* Text color for button */
+  background-color: var(--primary-color); /* Primary color background */
+  border: none; /* No border */
+  border-radius: 4px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s ease; /* Smooth background change */
+}
+
+.submit-btn:hover {
+  background-color: #0056b3; /* Darker shade on hover */
+}
+
+.form-footer {
+  text-align: center; /* Centered footer */
+  margin-top: 1rem; /* Space above the footer */
+}
+
+.form-footer a {
+  color: var(--primary-color); /* Primary color for links */
+  text-decoration: none; /* No underline by default */
+}
+
+.form-footer a:hover {
+  text-decoration: underline; /* Underline on hover */
+}
+
+/* Error Message Styles */
+.error {
+  color: red; /* Error message color */
+  font-size: 0.875rem; /* Slightly smaller font for error messages */
+}
+
+/* Footer Styles */
+footer {
+  background-color: #282c34; /* Background color */
+  color: white; /* Text color */
+  text-align: center; /* Center text */
+  padding: 1rem 0; /* Padding */
+  width: 100%; /* Full width */
+  margin: 0; /* Ensure no margin is applied */
+  position: relative; /* Ensure it stays in its normal flow */
+  bottom: 0; /* Stays at the bottom */
+}
+
+footer ul {
+  list-style: none; /* Remove bullet points */
+  padding: 0; /* Remove padding */
+  margin: 0; /* Remove margin */
+}
+
+footer a {
+  color: var(--secondary-color); /* Link color */
+  text-decoration: none; /* No underline on links */
+  margin: 0 10px; /* Space between links */
+}
+
+footer a:hover {
+  text-decoration: underline; /* Underline effect on hover */
+}
+
+/* Modal Styles */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1000; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%; /* Could be more or less, depending on screen size */
+  max-width: 500px;
+  border-radius: 10px;
+  position: relative;
+  text-align: center;
+}
+
+.modal-header {
+  padding-bottom: 1rem;
+}
+
+.modal-header h2 {
+  font-size: 24px;
+}
+
+.modal-body {
+  padding: 20px 0;
+}
+
+.modal-footer {
+  padding-top: 1rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: #aaa;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Forms inside modal */
+.modal-form .form-group input {
+  margin-bottom: 1rem;
+}
+
+/* Animation for modal (optional) */
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal.fade-in {
+  animation: modalFade 0.3s;
+}
+
+/* Optional Scroll to Top Button */
+.scroll-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 0.75rem;
+  font-size: 18px;
+  cursor: pointer;
+  display: none; /* Hidden initially */
+  z-index: 100;
+}
+
+.scroll-to-top:hover {
+  background-color: #0056b3;
+}
+
+/* Show scroll-to-top button when user scrolls down */
+.show-scroll-to-top {
+  display: block;
+}
+
+/* Input styles for forms */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Submit button for forms */
+button[type="submit"] {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+/* Alerts */
+.alert {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+.alert-warning {
+  background-color: #fff3cd;
+  border-color: #ffeeba;
+  color: #856404;
+}
+
+.alert-info {
+  background-color: #d1ecf1;
+  border-color: #bee5eb;
+  color: #0c5460;
+}
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+table th {
+  background-color: var(--primary-color);
+  color: white;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.pagination button {
+  background-color: var(--primary-color);
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  margin: 0 5px;
+  cursor: pointer;
+}
+
+.pagination button:hover {
+  background-color: #0056b3;
+}
+
+.pagination button:disabled {
+  background-color: #ddd;
+  cursor: not-allowed;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Button Group */
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #45a049;
+}
+
+/* Card Styles */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  margin: 0.75rem 0;
+}
+
+/* Loader (optional spinner) */
+.loader {
+  border: 4px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 4px solid var(--primary-color);
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error Message */
+.error-message {
+  color: var(--error-color);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* Media Queries for Larger Screens */
+@media only screen and (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+
+  .sidebar {
+    width: 300px;
+    float: left;
+    margin-right: 2rem;
+  }
+
+  .content {
+    margin-left: 320px;
+  }
+}
+
+/* Image Upload Form Styles */
+.image-upload-form {
+  font-family: 'Apple Chancery', cursive; /* Font style */
+  max-width: 500px; /* Maximum width of the upload form */
+  margin: auto; /* Center the form horizontally */
+  padding: 2rem; /* Padding around the form */
+  background-color: #fff; /* Background color */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  text-align: center; /* Center align text */
+  width: 90%; /* Default width for smaller screens */
+}
+
+/* Form Element Styles */
+.image-upload-form label {
+  display: block; /* Block display for labels */
+  margin-bottom: 0.5rem; /* Space below labels */
+  font-weight: bold; /* Bold labels */
+}
+
+.image-upload-form input[type="text"],
+.image-upload-form input[type="file"] {
+  width: 100%; /* Full width inputs */
+  padding: 0.75rem; /* Padding inside inputs */
+  border-radius: 4px; /* Rounded corners */
+  border: 1px solid #ccc; /* Light border */
+  margin-bottom: 1rem; /* Space below inputs */
+  background-color: #f9f9f9; /* Light background for inputs */
+}
+
+.image-upload-form input[type="text"]:focus,
+.image-upload-form input[type="file"]:focus {
+  border-color: var(--primary-color); /* Highlight border on focus */
+}
+
+/* Button Styles */
+.image-upload-form button {
+  width: 100%; /* Full width button */
+  padding: 0.75rem; /* Padding for the button */
+  font-size: 1rem; /* Font size */
+  color: white; /* Text color */
+  background-color: var(--primary-color); /* Button background color */
+  border: none; /* No border */
+  border-radius: 4px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor */
+  transition: background-color 0.3s ease; /* Smooth background transition */
+}
+
+.image-upload-form button:hover {
+  background-color: #0056b3; /* Darker shade on hover */
+}
+
+/* Message Styles */
+.error {
+  margin-top: 1rem; /* Space above error messages */
+  color: red; /* Error message color */
+}
+
+.success {
+  margin-top: 1rem; /* Space above success messages */
+  color: green; /* Success message color */
+}
+
+/* Responsive Styles */
+@media (max-width: 600px) {
+  .image-upload-form {
+    padding: 1rem; /* Reduced padding on small screens */
+    margin: 1rem; /* Margin adjustment for small screens */
+  }
+
+  .image-upload-form h1 {
+    font-size: 1.5rem; /* Smaller heading size */
+  }
+
+  .image-upload-form input[type="text"],
+  .image-upload-form input[type="file"],
+  .image-upload-form button {
+    padding: 0.5rem; /* Adjust padding for smaller buttons */
+    font-size: 0.9rem; /* Smaller font size for inputs and buttons */
+  }
+}
