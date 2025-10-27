@@ -1,77 +1,100 @@
-# Sim-IPA-Tatjana-Schaefer
+# Art Portfolio Test
 
-Dies ist ein Webprojekt mit separatem Frontend und Backend. Diese Anleitung zeigt, wie das Projekt lokal gestartet wird und welche Voraussetzungen dafür erfüllt sein müssen.
+This is a web project with a separate frontend and backend.  
+The following guide explains how to set up and run the project locally, including all required dependencies.
 
-## Voraussetzungen
+---
 
-- **Node.js** installiert
-- **npm** (wird mit Node.js installiert)
-- Datenbankzugriff (konfiguriert über eine `.env` Datei)
+##  Prerequisites
 
-## Installation
+- **Node.js** installed  
+- **npm** (comes with Node.js)  
+- Database access configured via a `.env` file  
 
-1. **Projekt klonen**  
-   Klone das Repository auf deinen lokalen Rechner:
+---
+
+##  Installation
+
+1. **Clone the repository**  
+   Clone the repository to your local machine:
    ```bash
-   git clone https://gitlab.santis-basis.ch/santis-zuerich/appli-ll/sim-ipa-tatjana-schaefer.git
-   cd sim-ipa-tatjana-schaefer
-   ```
+   git clone https://github.com/MissShepherd/art-portfolio.git
+   cd art-portfolio-test
 
-2. **.env Datei einrichten**  
-   Erstelle eine `.env` Datei im Hauptverzeichnis, um die Datenbankverbindung zu konfigurieren. Beispiel:
+
+2. **Set up the `.env` file**
+   Create a `.env` file in the project’s root directory to configure your database connection. Example:
+
    ```env
    DB_HOST=your_database_host
    DB_USER=your_database_user
    DB_PASS=your_database_password
    ```
 
-## Startanleitung
+---
+
+##  Getting Started
 
 ### Frontend
 
-1. **In das Frontend-Verzeichnis wechseln**  
+1. **Navigate to the frontend directory**
+
    ```bash
    cd frontend
    ```
 
-2. **Abhängigkeiten installieren**  
+2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
-3. **Frontend im Entwicklungsmodus starten**  
+3. **Start the frontend in development mode**
+
    ```bash
    npm run dev
    ```
-   Das Frontend sollte nun unter `http://localhost:<PORT>` verfügbar sein (je nach Konfiguration).
+
+   The frontend should now be accessible at `http://localhost:<PORT>` (depending on your configuration).
+
+---
 
 ### Backend
 
-1. **In das Backend-Verzeichnis wechseln**  
+1. **Navigate to the backend directory**
+
    ```bash
    cd ../backend
    ```
 
-2. **Abhängigkeiten installieren**  
+2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
-3. **Backend starten**  
+3. **Start the backend server**
+
    ```bash
    node server.js
    ```
-   Der Backend-Server sollte nun unter `http://localhost:<PORT>` erreichbar sein.
 
-## Troubleshooting
-
-- **Fehlende Module**: Stelle sicher, dass `npm install` sowohl im Frontend- als auch im Backend-Verzeichnis erfolgreich durchgeführt wurde.
-- **Datenbankverbindung**: Überprüfe die `.env` Datei und stelle sicher, dass die Anmeldedaten für die Datenbank korrekt sind.
+   The backend should now be running at `http://localhost:<PORT>`.
 
 ---
 
-## Weitere Informationen
+##  Troubleshooting
 
-- **Issues melden**: Falls du auf Probleme stößt, kannst du ein Issue im GitLab-Repository eröffnen.
-- **Beiträge und Verbesserungsvorschläge**: Beiträge sind willkommen. Erstelle einfach einen Merge Request!
+* **Missing modules**: Make sure `npm install` has been run successfully in both the frontend and backend directories.
+* **Database connection**: Double-check your `.env` file and ensure that all database credentials are correct.
 
+---
+
+##  Additional Information
+
+* **Report Issues**: If you encounter any problems, open an issue in the GitLab repository.
+* **Contributions & Suggestions**: Contributions are welcome! Feel free to open a merge request.
+
+---
+
+© 2025 Art Portfolio Test — All rights reserved.
